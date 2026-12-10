@@ -188,15 +188,23 @@ def is_breaking(g, now=None):
 
 # ───────────────────── AI ─────────────────────
 class Gemini:
-    def __init__(self, key, models, http=requests):
+    """Asosiy AI — Gemini, zaxira — Groq (GROQ_API_KEY kiritilgan bo'lsa)."""
+
+    def __init__(self, key, models, http=requests, groq_key="", groq_model="openai/gpt-oss-120b"):
         self.key, self.models, self.http = key, models, http
+        self.groq_key, self.groq_model = groq_key, groq_model
         self.blocked_until = 0.0
+        self.groq_blocked_until = 0.0
 
     def ask_json(self, prompt):
-        if not self.key:
-            log.error("GEMINI_API_KEY yo'q")
+        if not self.key and not self.groq_key:
+            log.error("GEMINI_API_KEY ham, GROQ_API_KEY ham yo'q")
             return None
-        if time.time() < self.blocked_until:
+        data = self._ask_gemini(prompt)
+        return data if data is not None else self._ask_groq(prompt)
+
+    def _ask_gemini(self, prompt):
+        if not self.key or time.time() < self.blocked_until:
             return None
         for model in self.models:
             try:
@@ -213,11 +221,44 @@ class Gemini:
                 r.raise_for_status()
                 cand = (r.json().get("candidates") or [{}])[0]
                 txt = ((cand.get("content") or {}).get("parts") or [{}])[0].get("text", "")
-                m = re.search(r"\{.*\}", txt, re.S)
-                if m:
-                    return json.loads(m.group(0))
+                data = _parse_json(txt)
+                if data is not None:
+                    return data
             except Exception:
                 log.exception("Gemini xato (%s)", model)
+        return None
+
+    def _ask_groq(self, prompt):
+        if not self.groq_key or time.time() < self.groq_blocked_until:
+            return None
+        try:
+            r = self.http.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {self.groq_key}", "Content-Type": "application/json"},
+                json={"model": self.groq_model,
+                      "messages": [{"role": "user", "content": prompt}],
+                      "response_format": {"type": "json_object"},
+                      "temperature": 0.5},
+                timeout=60)
+            if r.status_code == 429:
+                log.warning("Groq limit, 2 daqiqa kutiladi")
+                self.groq_blocked_until = time.time() + 120
+                return None
+            r.raise_for_status()
+            choice = (r.json().get("choices") or [{}])[0]
+            return _parse_json((choice.get("message") or {}).get("content") or "")
+        except Exception:
+            log.exception("Groq xato")
+            return None
+
+
+def _parse_json(txt):
+    m = re.search(r"\{.*\}", txt or "", re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except ValueError:
         return None
 
 

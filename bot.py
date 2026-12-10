@@ -107,6 +107,8 @@ class Config:
         self.gemini_key = env.get("GEMINI_API_KEY", "")
         self.gemini_models = [m for m in (env.get("GEMINI_MODEL", "gemini-flash-latest"),
                                           env.get("GEMINI_FALLBACK", "gemini-flash-lite-latest")) if m]
+        self.groq_key = env.get("GROQ_API_KEY", "")
+        self.groq_model = env.get("GROQ_MODEL") or "openai/gpt-oss-120b"
         self.news_every = _i(env, "NEWS_EVERY_MIN", 20)
         self.news_per_day = _i(env, "NEWS_PER_DAY", 30)
         self.max_age_h = _i(env, "MAX_NEWS_AGE_H", 20)
@@ -1039,7 +1041,8 @@ def build(dry=False, env=None):
         tg = Telegram(cfg.token, cfg.channel, cfg.channel_url, footer_html(cfg), cfg.admin or None,
                       cfg.s.get("share_text", ""))
     cards.BRAND["text"] = f"UZ MADRISTA  •  {cfg.channel_url.replace('https://', '')}"
-    gem = news.Gemini(cfg.gemini_key, cfg.gemini_models)
+    gem = news.Gemini(cfg.gemini_key, cfg.gemini_models,
+                      groq_key=cfg.groq_key, groq_model=cfg.groq_model)
     return cfg, tg, gem
 
 
