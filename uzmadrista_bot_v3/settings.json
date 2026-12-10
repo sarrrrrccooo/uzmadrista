@@ -1,0 +1,77 @@
+{
+  "_izoh": "Bu faylni o'zingiz tahrirlang. Telekanal nomlarini (tv) har mavsum boshida tekshiring: noto'g'ri ma'lumot kanal ishonchini tushiradi. Bo'sh qoldirsangiz yozilmaydi.",
+
+  "story_hour": 14,
+  "stories": [
+    {"wiki": "Kylian Mbappé", "tag": "REAL MADRID", "match": ["mbapp"]},
+    {"wiki": "Real Madrid CF", "tag": "REAL MADRID", "match": []},
+    {"wiki": "Cristiano Ronaldo", "tag": "AFSONA", "match": ["ronaldu", "ronaldo"]},
+    {"wiki": "Abduqodir Khusanov", "tag": "O‘ZBEKISTON", "match": ["husanov", "xusanov"]},
+    {"wiki": "Vinícius Júnior", "tag": "REAL MADRID", "match": ["vinisius", "vinicius"]},
+    {"wiki": "Santiago Bernabéu Stadium", "tag": "REAL MADRID", "match": []},
+    {"wiki": "Lionel Messi", "tag": "AFSONA", "match": ["messi"]},
+    {"wiki": "Jude Bellingham", "tag": "REAL MADRID", "match": ["bellingem", "bellingham"]},
+    {"wiki": "Eldor Shomurodov", "tag": "O‘ZBEKISTON", "match": ["shomurodov"]},
+    {"wiki": "Alfredo Di Stéfano", "tag": "AFSONA", "match": []},
+    {"wiki": "Zinedine Zidane", "tag": "AFSONA", "match": ["zidan"]},
+    {"wiki": "El Clásico", "tag": "REAL MADRID", "match": []}
+  ],
+
+  "favorites": ["Real Madrid", "Uzbekistan"],
+  "cheers": {
+    "Real Madrid": "¡Hala Madrid! 👑",
+    "Uzbekistan": "Olg'a, O'zbekiston! 🇺🇿"
+  },
+
+  "top_clubs": [
+    "Real Madrid", "Barcelona", "Atlético Madrid", "Atletico Madrid", "Manchester City",
+    "Manchester United", "Liverpool", "Arsenal", "Chelsea", "Tottenham Hotspur",
+    "Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "Paris Saint-Germain",
+    "Juventus", "Inter Milan", "AC Milan", "Napoli",
+    "Uzbekistan", "Brazil", "Argentina", "France", "England", "Spain", "Germany", "Portugal",
+    "Japan", "South Korea", "Saudi Arabia", "Iran"
+  ],
+
+  "digest_leagues": ["esp.1", "eng.1", "ger.1", "uefa.champions", "uefa.europa"],
+
+  "tv": {
+    "La Liga": "Futbol TV, Sport TV, Zo'r TV",
+    "Premier League": "",
+    "Bundesliga": "",
+    "Chempionlar ligasi": ""
+  },
+
+  "uz_players": [
+    {"name": "Abduqodir Husanov", "match": ["khusanov", "husanov", "xusanov"]},
+    {"name": "Eldor Shomurodov", "match": ["shomurodov"]},
+    {"name": "Abbosbek Fayzullayev", "match": ["fayzullaev", "fayzullayev"]},
+    {"name": "Jaloliddin Masharipov", "match": ["masharipov"]},
+    {"name": "Oston Urunov", "match": ["urunov"]},
+    {"name": "Xojimat Erkinov", "match": ["khojimat"]},
+    {"name": "Rustam Ashurmatov", "match": ["ashurmatov"]},
+    {"name": "Otabek Shukurov", "match": ["otabek shukurov"]},
+    {"name": "Igor Sergeyev", "match": ["igor sergeev"]}
+  ],
+
+  "rss_uz": [
+    "https://anhor.uz/api/rss?locale=uzl"
+  ],
+  "uz_keywords": ["futbol", "paxtakor", "nasaf", "bunyodkor", "neftchi", "terma jamoa", "ochl", "superliga",
+                  "husanov", "shomurodov", "fayzullayev", "real madrid", "la liga", "boks", "jalolov", "ufc",
+                  "olimpiada", "sport"],
+
+  "youtube": [],
+  "youtube_keywords": ["highlights", "goals", "extended"],
+
+  "weights": {"real": 26, "uz": 24, "pl": 14, "euro": 14, "world": 10, "sport": 12},
+
+  "footer": [
+    "🎁 Yangi yilga tabriklar 🌟",
+    "🎄 @sarcotabrikchi_bot"
+  ],
+
+  "tables": {"0": ["esp.1", "eng.1"], "3": ["ger.1", "ita.1"]},
+  "quiz_days": [2, 5],
+
+  "share_text": "O'zbekcha futbol va sport yangiliklari — UZ MADRISTA"
+}

@@ -1,0 +1,16 @@
+# /etc/systemd/system/uzmadrista.service
+# sudo systemctl enable --now uzmadrista   |   journalctl -u uzmadrista -f
+[Unit]
+Description=UZ MADRISTA Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/uzmadrista_bot
+ExecStart=/opt/uzmadrista_bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+User=uzbot
+
+[Install]
+WantedBy=multi-user.target
