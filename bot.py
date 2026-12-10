@@ -997,6 +997,7 @@ def save_state(st, path=STATE_FILE):
     st["stats"] = dict(sorted(st["stats"].items())[-60:])
     st["members"] = dict(sorted(st["members"].items())[-60:])
     st["tables"] = dict(sorted(st["tables"].items())[-20:])
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False)
